@@ -1,0 +1,59 @@
+@use '../../styles/variables' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 24px 0;
+  background: rgba($color-bg, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color $transition-base;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $color-text-primary;
+
+    &-dot {
+      color: $color-text-muted;
+    }
+  }
+
+  &__links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+
+    a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: $color-text-secondary;
+      letter-spacing: 0.01em;
+      transition: color $transition-base;
+
+      &:hover {
+        color: $color-text-primary;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: $bp-mobile) {
+      gap: 24px;
+
+      a {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+}

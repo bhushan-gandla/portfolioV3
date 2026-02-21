@@ -1,0 +1,90 @@
+@use '../../styles/variables' as *;
+
+.projects {
+  border-top: 1px solid $color-border;
+
+  &__heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+    margin-bottom: 64px;
+    line-height: 1.15;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: $color-border;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  &__card {
+    display: flex;
+    gap: 40px;
+    padding: 48px;
+    background: $color-bg;
+    transition: background $transition-base;
+
+    &:hover {
+      background: $color-bg-secondary;
+    }
+
+    &-number {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: $color-text-muted;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    &-content {
+      flex: 1;
+    }
+
+    &-title {
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      font-weight: 500;
+      color: $color-text-primary;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    &-description {
+      color: $color-text-secondary;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+
+    &-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: $bp-tablet) {
+      padding: 32px 24px;
+      gap: 24px;
+    }
+
+    @media (max-width: $bp-mobile) {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  &__tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $color-text-muted;
+    padding: 6px 14px;
+    border: 1px solid $color-border;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+}

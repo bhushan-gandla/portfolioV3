@@ -1,0 +1,99 @@
+@use '../../styles/variables' as *;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+
+  &__inner {
+    width: 100%;
+  }
+
+  &__greeting {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: $color-text-muted;
+    font-weight: 400;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  &__name {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: $color-text-primary;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    color: $color-text-secondary;
+    font-weight: 400;
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  &__description {
+    max-width: 560px;
+    color: $color-text-secondary;
+    font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  &__cta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: all $transition-base;
+
+    &--primary {
+      background: $color-text-primary;
+      color: $color-bg;
+
+      &:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+    }
+
+    &--secondary {
+      background: transparent;
+      color: $color-text-secondary;
+      border: 1px solid $color-border;
+
+      &:hover {
+        color: $color-text-primary;
+        border-color: $color-text-muted;
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (max-width: $bp-tablet) {
+    min-height: auto;
+    padding-top: 140px;
+    padding-bottom: 80px;
+
+    &__description {
+      max-width: 100%;
+    }
+
+    &__cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}
