@@ -1,99 +1,397 @@
 @use '../../styles/variables' as *;
 
+// ── Hero Section ──────────────────────────────────────
 .hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding-top: 80px;
+  position: relative;
+  min-height: 200vh; // extra scroll room for parallax
+  overflow: hidden;
 
-  &__inner {
+  &__elements {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
   }
 
-  &__greeting {
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    color: $color-text-muted;
-    font-weight: 400;
-    margin-bottom: 16px;
-    letter-spacing: 0.02em;
+  &__element {
+    position: absolute;
+    will-change: transform, opacity;
+    animation: floatIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    @for $i from 1 through 9 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.15 + $i * 0.1}s;
+      }
+    }
+  }
+
+  &__content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    will-change: transform, opacity;
+    pointer-events: none;
   }
 
   &__name {
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
     color: $color-text-primary;
+    text-align: center;
     margin-bottom: 16px;
   }
 
-  &__title {
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
-    color: $color-text-secondary;
+  &__tagline {
+    font-size: clamp(0.875rem, 1.5vw, 1.25rem);
     font-weight: 400;
-    margin-bottom: 32px;
-    letter-spacing: -0.01em;
+    color: $color-text-muted;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    text-align: center;
   }
 
-  &__description {
-    max-width: 560px;
-    color: $color-text-secondary;
-    font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
-    line-height: 1.8;
-    margin-bottom: 48px;
-  }
-
-  &__cta {
+  &__scroll-hint {
+    position: absolute;
+    bottom: 40px;
     display: flex;
-    gap: 16px;
+    flex-direction: column;
     align-items: center;
+    gap: 8px;
   }
 
-  &__btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 14px 32px;
-    border-radius: 8px;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    transition: all $transition-base;
-
-    &--primary {
-      background: $color-text-primary;
-      color: $color-bg;
-
-      &:hover {
-        opacity: 0.9;
-        transform: translateY(-1px);
-      }
-    }
-
-    &--secondary {
-      background: transparent;
-      color: $color-text-secondary;
-      border: 1px solid $color-border;
-
-      &:hover {
-        color: $color-text-primary;
-        border-color: $color-text-muted;
-        opacity: 1;
-      }
-    }
+  &__scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, $color-text-muted, transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
   }
 
   @media (max-width: $bp-tablet) {
-    min-height: auto;
-    padding-top: 140px;
-    padding-bottom: 80px;
+    min-height: 160vh;
 
-    &__description {
-      max-width: 100%;
+    &__name {
+      font-size: clamp(3rem, 14vw, 6rem);
     }
 
-    &__cta {
-      flex-direction: column;
-      align-items: flex-start;
+    &__element {
+      transform: scale(0.75);
     }
+  }
+
+  @media (max-width: $bp-mobile) {
+    &__element {
+      transform: scale(0.6);
+    }
+  }
+}
+
+// ── Animations ────────────────────────────────────────
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+// ── Base for all UI components ────────────────────────
+$ui-bg: rgba(#ffffff, 0.05);
+$ui-border: rgba(#ffffff, 0.1);
+$ui-text: rgba(#ffffff, 0.5);
+$ui-accent: rgba(#ffffff, 0.8);
+$ui-radius: 10px;
+
+// ── Toggle Switch ─────────────────────────────────────
+.ui-toggle {
+  &__track {
+    width: 48px;
+    height: 26px;
+    background: rgba(#ffffff, 0.12);
+    border-radius: 13px;
+    position: relative;
+    border: 1px solid $ui-border;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 3px;
+    left: 24px; // "on" position
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: $color-text-primary;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// ── Checkbox ──────────────────────────────────────────
+.ui-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: $ui-radius;
+  backdrop-filter: blur(12px);
+
+  &__box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: rgba(#ffffff, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-primary;
+
+    svg {
+      width: 12px;
+      height: 10px;
+    }
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    color: $ui-text;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+}
+
+// ── Mini Card ─────────────────────────────────────────
+.ui-card {
+  padding: 14px 16px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: $ui-radius;
+  backdrop-filter: blur(12px);
+  width: 160px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(#ffffff, 0.12);
+    flex-shrink: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+
+  &__line {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(#ffffff, 0.1);
+
+    &--short { width: 60%; }
+    &--long { width: 100%; }
+  }
+}
+
+// ── Bar Chart ─────────────────────────────────────────
+.ui-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 56px;
+  padding: 12px 16px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: $ui-radius;
+  backdrop-filter: blur(12px);
+
+  &__bar {
+    width: 10px;
+    border-radius: 3px 3px 0 0;
+    background: rgba(#ffffff, 0.2);
+    transition: background $transition-base;
+
+    &:nth-child(4) {
+      background: rgba(#ffffff, 0.5);
+    }
+  }
+}
+
+// ── Radio Button ──────────────────────────────────────
+.ui-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: $ui-radius;
+  backdrop-filter: blur(12px);
+
+  &__circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(#ffffff, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-text-primary;
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    color: $ui-text;
+    font-weight: 500;
+  }
+}
+
+// ── Slider ────────────────────────────────────────────
+.ui-slider {
+  padding: 14px 16px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: $ui-radius;
+  backdrop-filter: blur(12px);
+  width: 140px;
+
+  &__track {
+    position: relative;
+    height: 4px;
+    background: rgba(#ffffff, 0.1);
+    border-radius: 2px;
+  }
+
+  &__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 65%;
+    height: 100%;
+    background: rgba(#ffffff, 0.4);
+    border-radius: 2px;
+  }
+
+  &__thumb {
+    position: absolute;
+    left: 65%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $color-text-primary;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// ── Badge / Chip ──────────────────────────────────────
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: 100px;
+  backdrop-filter: blur(12px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $ui-text;
+  letter-spacing: 0.02em;
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 6px rgba(#4ade80, 0.4);
+  }
+}
+
+// ── Tooltip ───────────────────────────────────────────
+.ui-tooltip {
+  position: relative;
+  padding: 8px 14px;
+  background: rgba(#ffffff, 0.1);
+  border: 1px solid $ui-border;
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $ui-text;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  &__arrow {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: rgba(#ffffff, 0.1);
+    border-right: 1px solid $ui-border;
+    border-bottom: 1px solid $ui-border;
+  }
+}
+
+// ── Progress Ring ─────────────────────────────────────
+.ui-ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 6px;
+  background: $ui-bg;
+  border: 1px solid $ui-border;
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 40px;
+    height: 40px;
+    color: $ui-accent;
+  }
+
+  &__label {
+    position: absolute;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: $ui-text;
   }
 }
