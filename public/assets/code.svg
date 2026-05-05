@@ -1,0 +1,21 @@
+<svg width="610" height="447" viewBox="0 0 610 447" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_d_1895_2204)">
+<rect x="16" y="12" width="578" height="415" rx="12" fill="white"></rect>
+<rect x="28" y="24" width="554" height="390" rx="11" fill="url(#pattern0_1895_2204)"></rect>
+</g>
+<defs>
+<filter id="filter0_d_1895_2204" x="0" y="0" width="610" height="447" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="4"></feOffset>
+<feGaussianBlur stdDeviation="8"></feGaussianBlur>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1895_2204"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1895_2204" result="shape"></feBlend>
+</filter>
+<pattern id="pattern0_1895_2204" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_1895_2204" transform="scale(0.000902527 0.00128205)"></use>
+</pattern>
+<image id="image0_1895_2204" width="1108" height="780" preserveAspectRatio="none"></image>
+</defs>
+</svg>

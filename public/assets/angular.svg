@@ -1,0 +1,27 @@
+<svg width="143" height="145" viewBox="0 0 143 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_1903_2383)">
+<rect x="19.0273" y="9.20264" width="110.727" height="112.264" rx="55.3633" transform="rotate(2.97495 19.0273 9.20264)" fill="white"></rect>
+<rect x="21.8676" y="12.3543" width="104.727" height="106.264" rx="52.3633" transform="rotate(2.97495 21.8676 12.3543)" stroke="#ECECEC" stroke-width="6"></rect>
+<g clip-path="url(#clip0_1903_2383)">
+<path d="M72.9961 35.5855L41.815 44.7705L44.5683 85.1409L69.6463 100.671L96.3418 87.6393L103.263 47.7727L72.9961 35.5855Z" fill="#B3B3B3"></path>
+<path d="M100.091 49.9326L86.4205 44.4633L72.75 38.9939L69.7211 97.2756L93.7187 85.5779L100.091 49.9326Z" fill="#A6120D"></path>
+<path d="M45.1306 47.248L47.4133 83.3436L69.7178 97.2756L72.7467 38.9928L45.1306 47.248Z" fill="#DD1B16"></path>
+<path d="M78.7992 70.4185L70.9511 73.6034L62.8753 73.1837L58.5853 82.4812L51.5181 82.2455L72.6397 41.1101L78.7992 70.4185ZM78.1519 68.576L71.9886 54.6175L65.6582 67.692L71.2427 67.9822L78.1519 68.576Z" fill="#F2F2F2"></path>
+<path d="M72.6367 41.1101L71.9855 54.6175L77.6851 68.3275L71.2536 67.9932L70.9485 73.5946L79.8408 74.0655L83.4962 83.9086L90.2457 84.3847L72.6367 41.1101Z" fill="#B3B3B3"></path>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_1903_2383" x="-2.80078" y="-2.79736" width="148.406" height="149.86" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+<feOffset dy="4"></feOffset>
+<feGaussianBlur stdDeviation="8"></feGaussianBlur>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"></feColorMatrix>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1903_2383"></feBlend>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1903_2383" result="shape"></feBlend>
+</filter>
+<clipPath id="clip0_1903_2383">
+<rect width="66.2334" height="66.2334" fill="white" transform="translate(40.0508 33.3418) rotate(2.97495)"></rect>
+</clipPath>
+</defs>
+</svg>
